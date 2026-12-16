@@ -32,7 +32,17 @@ def xem_dang_muon():
 
 
 def tra_thiet_bi(ma_tb, so_ngay_giu):
-    pass
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            if tb["nguoi_muon"] is None:
+                return -1
+            so_ngay_tre = so_ngay_giu - tb["so_ngay"]
+            tien_phat = so_ngay_tre * MUC_PHAT if so_ngay_tre > 0 else 0
+            tb["nguoi_muon"] = None
+            tb["so_ngay"] = 0
+            return tien_phat
+    return -1
+
 
 
 if __name__ == "__main__":
@@ -40,4 +50,11 @@ if __name__ == "__main__":
     print("Mượn TB01:", muon_thiet_bi("TB01", "SV01", 3))       # True
     print("Mượn lại TB01:", muon_thiet_bi("TB01", "SV02", 2))   # False
     print("Mượn mã sai:", muon_thiet_bi("TB99", "SV01", 2))     # False
+    print("Số thiết bị đang mượn:", xem_dang_muon())
+    print("Trả TB01 trễ 2 ngày:", tra_thiet_bi("TB01", 5))                 # 6000
+    print("Trả TB01 chưa mượn:", tra_thiet_bi("TB01", 2))                  # -1
+    print("Trả mã sai TB99:", tra_thiet_bi("TB99", 2))                     # -1
+    print("Mượn lại TB01 sau khi trả:", muon_thiet_bi("TB01", "SV02", 4))  # True
+    print("Trả TB01 đúng hạn:", tra_thiet_bi("TB01", 3))                   # 0
+
 
