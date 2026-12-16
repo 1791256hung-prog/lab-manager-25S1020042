@@ -28,3 +28,7 @@ def tra_thiet_bi(ma_tb, so_ngay_giu):
 
 if __name__ == "__main__":
     print("Quản lý thiết bị phòng Lab")
+    print("Mượn TB01:", muon_thiet_bi("TB01", "SV01", 3))       # True
+    print("Mượn lại TB01:", muon_thiet_bi("TB01", "SV02", 2))   # False
+    print("Mượn mã sai:", muon_thiet_bi("TB99", "SV01", 2))     # False
+
