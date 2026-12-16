@@ -50,4 +50,11 @@ if __name__ == "__main__":
     print("Mượn TB01:", muon_thiet_bi("TB01", "SV01", 3))       # True
     print("Mượn lại TB01:", muon_thiet_bi("TB01", "SV02", 2))   # False
     print("Mượn mã sai:", muon_thiet_bi("TB99", "SV01", 2))     # False
+    print("Số thiết bị đang mượn:", xem_dang_muon())
+    print("Trả TB01 trễ 2 ngày:", tra_thiet_bi("TB01", 5))                 # 6000
+    print("Trả TB01 chưa mượn:", tra_thiet_bi("TB01", 2))                  # -1
+    print("Trả mã sai TB99:", tra_thiet_bi("TB99", 2))                     # -1
+    print("Mượn lại TB01 sau khi trả:", muon_thiet_bi("TB01", "SV02", 4))  # True
+    print("Trả TB01 đúng hạn:", tra_thiet_bi("TB01", 3))                   # 0
+
 
